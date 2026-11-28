@@ -22,6 +22,8 @@ def generate_launch_description():
         'method', default_value='pure_pursuit', description='szabalyozo tipusa')
     speed_arg = DeclareLaunchArgument(
         'speed', default_value='1.0', description='sebesseg [m/s]')
+    k_arg = DeclareLaunchArgument(
+        'k', default_value='1.0', description='stanley erosites')
     lookahead_arg = DeclareLaunchArgument(
         'lookahead', default_value='2.0', description='elorenezesi tavolsag [m]')
 
@@ -70,6 +72,7 @@ def generate_launch_description():
             'method': LaunchConfiguration('method'),
             'speed': ParameterValue(LaunchConfiguration('speed'), value_type=float),
             'lookahead': ParameterValue(LaunchConfiguration('lookahead'), value_type=float),
+            'k': ParameterValue(LaunchConfiguration('k'), value_type=float),
             'use_sim_time': True,
         }],
         output='screen',
@@ -79,6 +82,6 @@ def generate_launch_description():
     controller_delayed = TimerAction(period=5.0, actions=[controller])
 
     return LaunchDescription([
-        path_type_arg, method_arg, speed_arg, lookahead_arg,
+        path_type_arg, method_arg, speed_arg, lookahead_arg, k_arg,
         gazebo, bridge, path_generator, rviz, controller_delayed,
     ])
