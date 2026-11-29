@@ -28,6 +28,7 @@ setup(
             'path_generator = path_tracking_compare.path_generator:main',
             'controller = path_tracking_compare.controller:main',
             'evaluator = path_tracking_compare.evaluator:main',
+            'plot_results = path_tracking_compare.plot_results:main',
         ],
     },
 )
