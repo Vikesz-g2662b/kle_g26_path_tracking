@@ -1,4 +1,4 @@
-"""Gazebo szimulacio, palya generalas, szabalyozo es RViz inditasa."""
+"""Gazebo szimulacio, palya generalas, szabalyozo, kiertekelo es RViz inditasa."""
 
 import os
 
@@ -78,8 +78,19 @@ def generate_launch_description():
         output='screen',
     )
 
+    evaluator = Node(
+        package='path_tracking_compare',
+        executable='evaluator',
+        parameters=[{
+            'method': LaunchConfiguration('method'),
+            'path_type': LaunchConfiguration('path_type'),
+            'use_sim_time': True,
+        }],
+        output='screen',
+    )
+
     # par masodperc, hogy a gazebo es az rviz elinduljon
-    controller_delayed = TimerAction(period=5.0, actions=[controller])
+    controller_delayed = TimerAction(period=5.0, actions=[controller, evaluator])
 
     return LaunchDescription([
         path_type_arg, method_arg, speed_arg, lookahead_arg, k_arg,
