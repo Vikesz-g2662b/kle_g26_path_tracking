@@ -23,7 +23,7 @@ def generate_launch_description():
     speed_arg = DeclareLaunchArgument(
         'speed', default_value='1.0', description='sebesseg [m/s]')
     k_arg = DeclareLaunchArgument(
-        'k', default_value='1.0', description='stanley erosites')
+        'k', default_value='4.0', description='stanley erosites')
     lookahead_arg = DeclareLaunchArgument(
         'lookahead', default_value='2.0', description='elorenezesi tavolsag [m]')
 

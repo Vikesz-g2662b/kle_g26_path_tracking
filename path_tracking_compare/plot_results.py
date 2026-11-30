@@ -30,12 +30,14 @@ def read_csv(filename):
 
 
 def parse_name(filename):
-    """Pl. stanley_figure8_20261128_134919.csv -> ('stanley', 'figure8')."""
-    parts = os.path.basename(filename).split('_')
+    """Pl. stanley_figure8_k4.csv -> ('stanley', 'figure8', 'k4')."""
+    parts = os.path.basename(filename)[:-4].split('_')
     # a pure_pursuit-ban is van alahuzas
     if parts[0] == 'pure':
-        return 'pure_pursuit', parts[2]
-    return parts[0], parts[1]
+        parts = ['pure_pursuit'] + parts[2:]
+    # ha atnevezted (pl. k4), az is kerul a feliratba, az idobelyeg nem
+    tag = parts[2] if len(parts) > 2 and not parts[2].isdigit() else ''
+    return parts[0], parts[1], tag
 
 
 def main():
@@ -49,15 +51,16 @@ def main():
 
     path_type = None
     for filename in args.files:
-        method, path_type = parse_name(filename)
+        method, path_type, tag = parse_name(filename)
+        name = f'{method} {tag}'.strip()
         data = read_csv(filename)
         errors = data['error']
         mean = sum(errors) / len(errors)
         rms = math.sqrt(sum(e * e for e in errors) / len(errors))
-        print(f'{method:13s} {path_type:8s} atlag {mean:.3f} m  RMS {rms:.3f} m  '
+        print(f'{name:17s} {path_type:8s} atlag {mean:.3f} m  RMS {rms:.3f} m  '
               f'max {max(errors):.3f} m')
 
-        label = f'{method} (RMS {rms:.3f} m)'
+        label = f'{name} (RMS {rms:.3f} m)'
         ax_path.plot(data['x'], data['y'], label=label)
         ax_err.plot(data['t'], errors, label=label)
 

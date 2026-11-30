@@ -27,7 +27,7 @@ class Controller(Node):
         self.declare_parameter('speed', 1.0)
         self.declare_parameter('lookahead', 2.0)
         self.declare_parameter('max_omega', 2.0)
-        self.declare_parameter('k', 1.0)
+        self.declare_parameter('k', 4.0)
         self.declare_parameter('wheelbase', 1.0)
         self.declare_parameter('max_steer', 0.6)
         self.method = self.get_parameter('method').value
